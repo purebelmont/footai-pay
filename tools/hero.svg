@@ -1,0 +1,52 @@
+<svg class="scan-svg draw" id="scanSvg" viewBox="60 60 180 535" role="img" aria-labelledby="scanTitle">
+        <title id="scanTitle">{{TITLE}}</title>
+        <defs>
+          <path id="foot" d="M150 585 C104 585 84 552 84 508 C84 458 96 424 93 384 C89 336 80 296 82 250 C84 205 96 172 112 152 C132 128 196 128 214 150 C230 178 228 222 218 270 C208 316 192 356 196 398 C200 440 220 470 220 508 C220 552 198 585 150 585 Z"/>
+          <path id="sole" d="M150 572 C112 572 96 545 96 508 C96 462 106 428 104 388 C100 342 92 302 94 258 C96 214 108 184 122 166 C140 146 190 146 204 166 C218 192 216 230 207 272 C198 316 182 356 186 398 C190 440 208 470 208 508 C208 545 190 572 150 572 Z"/>
+          <clipPath id="soleClip"><use href="#sole"/></clipPath>
+          <radialGradient id="hot" cx="50%" cy="50%" r="50%">
+            <stop offset="0" stop-color="#FF9F1C" stop-opacity=".95"/>
+            <stop offset=".55" stop-color="#FF9F1C" stop-opacity=".45"/>
+            <stop offset="1" stop-color="#FF9F1C" stop-opacity="0"/>
+          </radialGradient>
+          <pattern id="lattice" width="18" height="15.6" patternUnits="userSpaceOnUse">
+            <path d="M4.5 0 L13.5 0 L18 7.8 L13.5 15.6 L4.5 15.6 L0 7.8 Z" fill="none" stroke="#2456E8" stroke-width="1.6"/>
+          </pattern>
+          <pattern id="latticeDense" width="11" height="9.5" patternUnits="userSpaceOnUse">
+            <path d="M2.75 0 L8.25 0 L11 4.75 L8.25 9.5 L2.75 9.5 L0 4.75 Z" fill="none" stroke="#13233A" stroke-width="1.3"/>
+          </pattern>
+        </defs>
+
+        <g class="heatmap">
+          <ellipse cx="152" cy="512" rx="62" ry="58" fill="url(#hot)"/>
+          <ellipse cx="180" cy="196" rx="44" ry="38" fill="url(#hot)"/>
+          <ellipse cx="122" cy="214" rx="36" ry="32" fill="url(#hot)"/>
+          <ellipse cx="104" cy="390" rx="18" ry="54" fill="url(#hot)" opacity=".55"/>
+        </g>
+
+        <g>
+          <use href="#foot" class="contour outer"/>
+          <use href="#foot" class="contour" transform="translate(150 360) scale(.86) translate(-150 -360)"/>
+          <use href="#foot" class="contour" transform="translate(150 360) scale(.72) translate(-150 -360)"/>
+          <use href="#foot" class="contour" transform="translate(150 360) scale(.58) translate(-150 -360)"/>
+          <use href="#foot" class="contour" transform="translate(150 360) scale(.44) translate(-150 -360)"/>
+        </g>
+
+        <g class="toes" fill="none" stroke="#13233A" stroke-width="2">
+          <ellipse cx="200" cy="104" rx="22" ry="28"/>
+          <ellipse cx="163" cy="94" rx="13" ry="17"/>
+          <ellipse cx="136" cy="100" rx="11" ry="15"/>
+          <ellipse cx="113" cy="114" rx="10" ry="13"/>
+          <ellipse cx="96" cy="134" rx="9" ry="11"/>
+        </g>
+
+        <g class="insole">
+          <use href="#sole" fill="#F4F7FF" stroke="#2456E8" stroke-width="2.5"/>
+          <g clip-path="url(#soleClip)">
+            <rect x="80" y="140" width="150" height="440" fill="url(#lattice)"/>
+            <rect x="80" y="330" width="150" height="120" fill="url(#latticeDense)" opacity=".9"/>
+            <ellipse cx="152" cy="515" rx="46" ry="42" fill="#F4F7FF" stroke="#13233A" stroke-width="1.6"/>
+            <ellipse cx="152" cy="515" rx="30" ry="27" fill="none" stroke="#13233A" stroke-width="1.2" stroke-dasharray="3 4"/>
+          </g>
+        </g>
+      </svg>

@@ -1,0 +1,554 @@
+<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FOOT AI — 휴대폰으로 만드는 3D 프린팅 인솔</title><meta name="description" content="발 사진 두 장이면 FOOT AI가 내 아치와 뒤꿈치에 맞춘 3D 프린팅 풋베드를 만들어요. 레디 $100(모든 사이즈), 커스텀 $250."><link rel="canonical" href="https://footai2.ilproai.com/">
+<link rel="alternate" hreflang="ko" href="https://footai2.ilproai.com/"><link rel="alternate" hreflang="en" href="https://footai2.ilproai.com/en/"><link rel="alternate" hreflang="x-default" href="https://footai2.ilproai.com/">
+<meta name="theme-color" content="#E8EDF1"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:type" content="website"><meta property="og:site_name" content="FOOT AI"><meta property="og:locale" content="ko_KR"><meta property="og:url" content="https://footai2.ilproai.com/">
+<meta property="og:title" content="FOOT AI — 휴대폰으로 만드는 3D 프린팅 인솔"><meta property="og:description" content="발 사진 두 장이면 FOOT AI가 내 아치와 뒤꿈치에 맞춘 3D 프린팅 풋베드를 만들어요. 레디 $100(모든 사이즈), 커스텀 $250."><meta property="og:image" content="https://footai2.ilproai.com/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
+<style>@font-face{font-family:"Archivo";font-style:normal;font-weight:400 900;font-stretch:62% 125%;font-display:swap;src:url(/fonts/archivo-latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}</style><style>  :root{
+    --plaster:#E8EDF1;   /* page background, cool scan-room grey */
+    --paper:#FFFFFF;
+    --ink:#13233A;       /* text, deep navy */
+    --graphite:#52606F;  /* secondary text */
+    --cobalt:#2456E8;    /* Ready product + primary action */
+    --heat:#FF9F1C;      /* pressure / Custom product */
+    --heat-soft:#FFE2B8;
+    --line:#C9D3DC;
+    --radius-lg:28px;
+    --radius-sm:10px;
+    --wrap:1180px;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--plaster);color:var(--ink);
+    font-family:"Archivo",system-ui,sans-serif;font-variation-settings:"wdth" 100;
+    font-size:17px;line-height:1.55;-webkit-font-smoothing:antialiased}
+  img,svg{display:block;max-width:100%}
+  a{color:inherit}
+  :focus-visible{outline:3px solid var(--cobalt);outline-offset:3px;border-radius:6px}
+  .wrap{max-width:var(--wrap);margin:0 auto;padding:0 24px}
+  .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+  .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+
+  /* Display type: Archivo stretched wide — the footbed is about width and fit */
+  .display{font-weight:850;font-variation-settings:"wdth" 125;letter-spacing:-.02em;line-height:1.02}
+  h1.display{font-size:clamp(2.6rem,6.2vw,5rem);margin:0 0 22px;max-width:12ch}
+  h2.display{font-size:clamp(2rem,4vw,3.1rem);margin:0 0 16px;max-width:18ch}
+  h3{font-size:1.25rem;font-weight:750;font-variation-settings:"wdth" 112;margin:0 0 8px;letter-spacing:-.01em}
+  .lede{font-size:1.2rem;color:var(--graphite);max-width:46ch;margin:0 0 30px}
+  .muted{color:var(--graphite)}
+
+  /* Announcement + nav */
+  .announce{background:var(--ink);color:#fff;font-size:.92rem;text-align:center;padding:9px 16px;min-height:40px}
+  .announce .msg{display:none}
+  .announce .msg.on{display:inline}
+  header.nav{position:sticky;top:0;z-index:20;background:rgba(232,237,241,.92);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+  .nav .wrap{display:flex;align-items:center;justify-content:space-between;height:66px;gap:24px}
+  .logo{font-weight:900;font-variation-settings:"wdth" 125;font-size:1.3rem;text-decoration:none;letter-spacing:-.02em;display:flex;align-items:center;gap:9px}
+  .logo svg{width:26px;height:26px}
+  .nav ul{display:flex;gap:26px;list-style:none;margin:0;padding:0}
+  .nav ul a{text-decoration:none;font-weight:550;font-size:.98rem}
+  .nav ul a:hover{color:var(--cobalt)}
+
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;cursor:pointer;
+    font:inherit;font-weight:700;font-size:1rem;padding:15px 24px;border-radius:999px;text-decoration:none;transition:transform .15s ease,background .15s ease}
+  .btn:active{transform:scale(.98)}
+  .btn[disabled]{opacity:.6;cursor:default}
+  .btn-primary{background:var(--cobalt);color:#fff}
+  .btn-primary:hover{background:#1A45C7}
+  .btn-heat{background:var(--heat);color:var(--ink)}
+  .btn-heat:hover{background:#F08C00}
+  .btn-ghost{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 2px var(--ink)}
+  .btn-ghost:hover{background:var(--ink);color:#fff}
+  .btn-sm{padding:10px 18px;font-size:.92rem}
+
+  section{padding:96px 0;scroll-margin-top:70px}
+
+  /* Hero */
+  .hero{padding:64px 0 40px}
+  .hero .wrap{display:grid;grid-template-columns:1.05fr .95fr;gap:40px;align-items:center}
+  .hero-ctas{display:flex;gap:12px;flex-wrap:wrap}
+  .hero-note{margin-top:22px;font-size:.95rem;color:var(--graphite)}
+  .scan-stage{background:var(--paper);border-radius:var(--radius-lg);padding:26px 26px 18px;position:relative}
+  .scan-toggle{display:flex;gap:6px;background:var(--plaster);padding:5px;border-radius:999px;width:max-content;margin:0 auto 10px}
+  .scan-toggle button{border:0;background:transparent;font:inherit;font-weight:650;font-size:.92rem;padding:8px 16px;border-radius:999px;cursor:pointer;color:var(--graphite)}
+  .scan-toggle button[aria-pressed="true"]{background:var(--ink);color:#fff}
+  .scan-svg{display:block;height:min(60vh,500px);width:auto;max-width:100%;margin:0 auto}
+  .scan-caption{text-align:center;font-size:.9rem;color:var(--graphite);margin:6px 0 0;min-height:1.5em}
+  .contour{fill:none;stroke:var(--ink);stroke-width:1.1;vector-effect:non-scaling-stroke;opacity:.55}
+  .contour.outer{stroke-width:2.2;opacity:1}
+  .draw .contour{stroke-dasharray:2200;stroke-dashoffset:2200;animation:draw 1.8s cubic-bezier(.6,0,.2,1) forwards}
+  .draw .contour:nth-of-type(2){animation-delay:.12s}
+  .draw .contour:nth-of-type(3){animation-delay:.24s}
+  .draw .contour:nth-of-type(4){animation-delay:.36s}
+  .draw .contour:nth-of-type(5){animation-delay:.48s}
+  @keyframes draw{to{stroke-dashoffset:0}}
+  .heatmap,.insole{transition:opacity .6s ease}
+  .draw .heatmap{opacity:0;animation:fadein .8s ease 1.4s forwards}
+  @keyframes fadein{to{opacity:1}}
+  .view-insole .heatmap{opacity:.25}
+  .insole{opacity:0}
+  .view-insole .insole{opacity:1}
+  .view-insole .contour:not(.outer){opacity:.15}
+
+  /* Products */
+  .products-grid{display:grid;grid-template-columns:1fr 1.15fr;gap:22px;margin-top:40px;align-items:stretch}
+  .product{border-radius:var(--radius-lg);padding:36px;display:flex;flex-direction:column}
+  .product.ready{background:var(--paper)}
+  .product.custom{background:var(--ink);color:#fff}
+  .product .tag{display:inline-block;font-weight:700;font-size:.85rem;padding:5px 12px;border-radius:999px;margin-bottom:18px;width:max-content}
+  .ready .tag{background:#DCE5FF;color:#1A45C7}
+  .custom .tag{background:var(--heat);color:var(--ink)}
+  .product h3{font-size:1.9rem;font-weight:850;font-variation-settings:"wdth" 125}
+  .price{font-size:3.4rem;font-weight:850;font-variation-settings:"wdth" 125;letter-spacing:-.03em;margin:8px 0 4px;line-height:1}
+  .price small{font-size:1rem;font-weight:500;letter-spacing:0;font-variation-settings:"wdth" 100;opacity:.75}
+  .product p{margin:10px 0 18px}
+  .custom p,.custom li{color:#D6DEE8}
+  .product ul{list-style:none;padding:0;margin:0 0 28px;display:grid;gap:11px}
+  .product li{display:grid;grid-template-columns:22px 1fr;gap:8px;align-items:start}
+  .product li svg{margin-top:3px}
+  .product .btn{margin-top:auto;align-self:flex-start}
+
+  .arch-row{margin-top:34px}
+  .arch-tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:12px}
+  .arch-tile{background:var(--paper);border-radius:18px;padding:16px 18px;text-decoration:none;display:grid;gap:2px;transition:box-shadow .2s}
+  .arch-tile:hover{box-shadow:0 10px 30px rgba(19,35,58,.10)}
+  .arch-tile svg{width:100%;height:44px;margin-bottom:6px}
+  .arch-tile span{color:var(--graphite);font-size:.92rem}
+  .arch-all{background:var(--ink);color:#fff;align-content:end}
+  .arch-all span{color:#C9D3DC}
+  /* Steps (a real sequence) */
+  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin-top:44px;border-top:2px solid var(--ink)}
+  .step{padding:26px 28px 0 0}
+  .step + .step{padding-left:28px;border-left:1px solid var(--line)}
+  .step-num{font-weight:900;font-variation-settings:"wdth" 125;font-size:2.6rem;color:var(--cobalt);line-height:1;margin-bottom:14px}
+
+  /* Fit finder */
+  .finder{background:var(--paper);border-radius:var(--radius-lg);padding:44px;display:grid;grid-template-columns:.8fr 1.2fr;gap:44px}
+  .finder-progress{height:6px;background:var(--plaster);border-radius:99px;overflow:hidden;margin-bottom:26px}
+  .finder-progress span{display:block;height:100%;width:0;background:var(--cobalt);transition:width .35s ease}
+  .q{display:none}
+  .q.active{display:block}
+  .q legend{font-size:1.35rem;font-weight:750;font-variation-settings:"wdth" 112;margin-bottom:18px;padding:0}
+  .q fieldset{border:0;margin:0;padding:0}
+  .options{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .opt{position:relative}
+  .opt input{position:absolute;opacity:0;inset:0;cursor:pointer}
+  .opt label{display:block;padding:16px 18px;border-radius:var(--radius-sm);border:2px solid var(--line);font-weight:600;cursor:pointer;transition:border-color .15s,background .15s;height:100%}
+  .opt label span{display:block;font-weight:400;font-size:.9rem;color:var(--graphite);margin-top:2px}
+  .opt input:checked + label{border-color:var(--cobalt);background:#EEF2FF}
+  .opt input:focus-visible + label{outline:3px solid var(--cobalt);outline-offset:2px}
+  .finder-nav{display:flex;justify-content:space-between;align-items:center;margin-top:24px}
+  .linkbtn{background:none;border:0;font:inherit;font-weight:650;color:var(--graphite);cursor:pointer;padding:8px 0}
+  .linkbtn:disabled{visibility:hidden}
+  .result{display:none}
+  .result.active{display:block}
+  .result-card{border-radius:var(--radius-sm);padding:26px;margin-bottom:18px}
+  .result-card.r-ready{background:#EEF2FF}
+  .result-card.r-custom{background:var(--heat-soft)}
+  .result-card h3{font-size:1.6rem;font-variation-settings:"wdth" 125;font-weight:850}
+
+  /* Activities */
+  .activities{display:grid;grid-template-columns:repeat(4,1fr);gap:28px;margin-top:40px}
+  .activity{border-top:2px solid var(--ink);padding-top:18px}
+  .activity svg{width:44px;height:44px;margin-bottom:14px}
+  .activity p{margin:0;color:var(--graphite);font-size:.98rem}
+
+  /* Inside the footbed */
+  .inside{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
+  .profile-wrap{background:var(--paper);border-radius:var(--radius-lg);padding:30px}
+  .zones{display:grid;gap:22px;margin-top:28px}
+  .zone{display:grid;grid-template-columns:46px 1fr;gap:16px}
+  .zone-mark{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;font-weight:850;font-variation-settings:"wdth" 125;color:#fff;background:var(--ink)}
+  .zone p{margin:0;color:var(--graphite)}
+
+  /* Compare */
+  .table-wrap{overflow-x:auto;margin-top:36px;background:var(--paper);border-radius:var(--radius-lg);padding:8px 8px}
+  table{width:100%;border-collapse:collapse;min-width:720px}
+  th,td{text-align:left;padding:18px 20px;border-bottom:1px solid var(--line);vertical-align:top;font-size:.98rem}
+  thead th{font-weight:750;font-variation-settings:"wdth" 112;font-size:1rem}
+  tbody th{font-weight:600;color:var(--graphite)}
+  tr:last-child th,tr:last-child td{border-bottom:0}
+  .col-us{background:#F2F5FF}
+  .col-us2{background:#FFF4E3}
+  .fine{font-size:.85rem;color:var(--graphite);margin-top:14px}
+
+  /* Promise band */
+  .promise{background:var(--cobalt);color:#fff;border-radius:var(--radius-lg);padding:56px;display:grid;grid-template-columns:1.2fr 1fr;gap:40px;align-items:center}
+  .promise h2{color:#fff}
+  .promise p{color:#E6ECFF;margin:0}
+  .promise ul{list-style:none;margin:0;padding:0;display:grid;gap:14px;font-weight:600}
+  .promise li{display:flex;gap:12px;align-items:flex-start}
+
+  /* FAQ */
+  .faq{max-width:820px}
+  details{border-bottom:1px solid var(--line);padding:20px 0}
+  summary{font-weight:700;font-size:1.12rem;cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:20px}
+  summary::-webkit-details-marker{display:none}
+  summary::after{content:"+";font-weight:400;font-size:1.6rem;line-height:1;color:var(--cobalt)}
+  details[open] summary::after{content:"–"}
+  details p{margin:12px 0 0;color:var(--graphite);max-width:68ch}
+
+  /* Footer */
+  footer{background:var(--ink);color:#C9D3DC;padding:72px 0 40px;margin-top:40px}
+  footer .wrap{display:grid;grid-template-columns:1.3fr 1fr;gap:40px}
+  footer h2{color:#fff}
+  .signup{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+  .signup input{flex:1 1 240px;padding:15px 18px;border-radius:999px;border:0;font:inherit}
+  .form-msg{min-height:1.4em;margin-top:10px;font-size:.92rem;color:#FFD08A}
+  .foot-links{display:grid;grid-template-columns:1fr 1fr;gap:10px 30px;align-content:start}
+  .foot-links a{text-decoration:none;color:#fff}
+  .foot-links a:hover{text-decoration:underline}
+  .legal{grid-column:1/-1;border-top:1px solid #2C3D55;padding-top:22px;font-size:.85rem;color:#A9B7C6}
+  .legal a{color:#fff}
+
+  /* Reserve dialog */
+  dialog{border:0;border-radius:var(--radius-lg);padding:36px;max-width:440px;width:calc(100% - 32px);color:var(--ink)}
+  dialog::backdrop{background:rgba(19,35,58,.55)}
+  dialog h3{font-size:1.6rem;font-weight:850;font-variation-settings:"wdth" 125}
+  dialog form{display:grid;gap:12px;margin-top:16px}
+  dialog input,dialog select{padding:14px 16px;border-radius:var(--radius-sm);border:2px solid var(--line);font:inherit;color:var(--ink);background:#fff}
+  .dialog-close{position:absolute;top:14px;right:16px;background:none;border:0;font-size:1.6rem;cursor:pointer;color:var(--graphite);width:44px;height:44px}
+  .dialog-note{font-size:.85rem;color:var(--graphite);margin:4px 0 0}
+  .dialog-note a{color:var(--ink)}
+
+  @media (max-width:900px){
+    .hero .wrap,.products-grid,.finder,.inside,.promise,footer .wrap{grid-template-columns:1fr}
+    .activities{grid-template-columns:1fr 1fr}
+    .arch-tiles{grid-template-columns:1fr 1fr}
+    .steps{grid-template-columns:1fr}
+    .step,.step + .step{padding:22px 0;border-left:0;border-bottom:1px solid var(--line)}
+    .nav ul{display:none}
+    section{padding:72px 0}
+    .finder,.promise{padding:30px}
+    .product{padding:28px}
+  }
+  @media (max-width:520px){
+    .options{grid-template-columns:1fr}
+    .activities{grid-template-columns:1fr}
+    .price{font-size:2.8rem}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *,*::before,*::after{animation:none!important;transition:none!important}
+    .draw .contour{stroke-dashoffset:0}
+    .draw .heatmap{opacity:1}
+    html{scroll-behavior:auto}
+  }
+
+.sizeselect{width:100%;font:inherit;font-size:1rem;font-weight:600;padding:14px 40px 14px 16px;border-radius:var(--radius-sm);border:2px solid var(--line);background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%2313233A' stroke-width='2'/%3E%3C/svg%3E") no-repeat right 14px center;-webkit-appearance:none;appearance:none;color:var(--ink)}
+.q legend label{font:inherit}
+a.activity{text-decoration:none;display:block}
+a.activity:hover h3{color:var(--cobalt)}
+.navr{display:flex;gap:10px;align-items:center}
+.reserve-sum{margin:0;background:#EEF2FF;border-radius:var(--radius-sm);padding:12px 14px;font-weight:650}
+.dialog-note{font-size:.85rem;color:var(--graphite);margin:4px 0 0}
+.size-scroll{max-height:52vh;overflow:auto;margin:10px 0}
+.size-table{min-width:0;width:100%}
+.size-table th,.size-table td{padding:8px 10px}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+
+/* cards (from shop.css) */
+.pgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.pcard{position:relative;background:var(--paper);border-radius:var(--radius-lg);padding:18px 18px 20px;display:flex;flex-direction:column;transition:box-shadow .2s ease}
+.pcard:hover{box-shadow:0 10px 30px rgba(19,35,58,.10)}
+.pcard[hidden]{display:none}
+.pcard-link{text-decoration:none;display:flex;flex-direction:column;flex:1}
+.pcard-img{background:#F4F7FF;border-radius:18px;padding:12px;margin-bottom:16px;aspect-ratio:3/2;display:grid;place-items:center}
+.pcard-custom .pcard-img{background:#FFF6EA}
+.pcard h3{font-size:1.2rem}
+.tagline{margin:0 0 6px;color:var(--graphite);font-size:.97rem}
+.bestfor{margin:0 0 14px;font-size:.85rem;font-weight:600;color:var(--graphite)}
+.pcard-foot{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:auto;flex-wrap:wrap}
+.pprice{font-weight:850;font-variation-settings:"wdth" 125;font-size:1.5rem}
+.pprice small,.bprice small{font-size:.85rem;font-weight:500;font-variation-settings:"wdth" 100;color:var(--graphite)}
+.badge{position:absolute;top:28px;left:28px;z-index:1;background:var(--paper);border:1px solid var(--line);font-size:.8rem;font-weight:700;padding:4px 10px;border-radius:999px}
+.pcard-custom .badge{background:var(--heat);border-color:var(--heat)}
+.pcard-promo{grid-column:span 2;background:var(--ink);color:#fff;justify-content:space-between;gap:18px;padding:34px}
+.pcard-promo h3{font-size:1.8rem;color:#fff}
+.pcard-promo p{color:#D6DEE8}
+.pcard-promo .btn{align-self:flex-start}
+.arrowlink{font-weight:700;color:var(--cobalt);text-decoration:underline;text-underline-offset:3px}
+@media (max-width:980px){.pgrid{grid-template-columns:1fr 1fr}}
+@media (max-width:600px){.pgrid{grid-template-columns:1fr}}
+.pgrid-4{grid-template-columns:repeat(4,1fr)}
+.row-head{display:flex;justify-content:space-between;align-items:baseline;gap:16px;margin-bottom:22px}
+.row-head h2{margin:0}
+.btn-onDark{background:rgba(255,255,255,.12);color:#fff;box-shadow:inset 0 0 0 2px rgba(255,255,255,.8)}
+.btn-onDark:hover{background:#fff;color:var(--ink)}
+.vhero{position:relative;min-height:min(80vh,680px);display:grid;align-items:end;color:#fff;overflow:hidden;background:#0d1626;padding:0}
+.vhero-media{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.75}
+.vhero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(13,22,38,.15) 20%,rgba(13,22,38,.88) 100%)}
+.vhero-in{position:relative;z-index:1;padding-top:120px;padding-bottom:56px;width:100%}
+.vhero h1.display{color:#fff;max-width:14ch;font-size:clamp(2.4rem,6vw,4.8rem)}
+.vhero-kicker{font-weight:700;color:var(--heat);margin:0 0 10px}
+.vhero-lede{font-size:1.15rem;color:#E6ECF5;max-width:46ch;margin:0 0 26px}
+.vhero-note{margin:18px 0 0;color:#C9D3DC;font-size:.95rem}
+.best{padding-top:56px}
+.stories .wrap{display:grid;gap:22px}
+.story{display:grid;grid-template-columns:1.1fr .9fr;background:var(--paper);border-radius:var(--radius-lg);overflow:hidden;align-items:center}
+.story.flip{grid-template-columns:.9fr 1.1fr}
+.story.flip .story-img{order:2}
+.story-img{height:100%;max-height:520px;background:#0d1626}
+.story-img img{width:100%;height:100%;object-fit:cover}
+.story-img.wide{display:grid;place-items:center;background:#0f172a}
+.story-img.wide img{height:auto;object-fit:contain}
+.story-txt{padding:44px}
+.story-txt .lede{margin-bottom:22px}
+.how-grid{display:grid;grid-template-columns:360px 1fr;gap:48px;align-items:start}
+.how-video video{width:100%;height:auto;border-radius:var(--radius-lg);background:#0d1626;display:block}
+.steps-v{grid-template-columns:1fr;border-top:2px solid var(--ink)}
+.steps-v .step,.steps-v .step + .step{padding:22px 0;border-left:0;border-bottom:1px solid var(--line)}
+.lab-strip{display:flex;gap:14px;overflow-x:auto;padding:0 24px 10px;scroll-snap-type:x mandatory;max-width:100%;scrollbar-width:thin}
+.lab-strip figure{margin:0;flex:0 0 260px;scroll-snap-align:start}
+.lab-strip img{width:260px;height:340px;object-fit:cover;border-radius:20px;background:#0d1626}
+.lab-strip figcaption{font-size:.9rem;color:var(--graphite);margin-top:8px}
+@media (min-width:1240px){.lab-strip{padding-left:calc((100vw - 1180px)/2 + 24px)}}
+@media (max-width:980px){.pgrid-4{grid-template-columns:1fr 1fr}.story,.story.flip{grid-template-columns:1fr}.story.flip .story-img{order:0}.story-img{max-height:380px}.story-txt{padding:28px}.how-grid{grid-template-columns:1fr}.how-video{max-width:340px}}
+@media (max-width:600px){.pgrid-4{grid-template-columns:1fr}.vhero{min-height:76vh}.vhero-in{padding-bottom:40px}.lab-strip figure{flex-basis:220px}.lab-strip img{width:220px;height:290px}}
+.subnav{display:flex;gap:8px;padding-bottom:10px;overflow-x:auto;scrollbar-width:none}
+.subnav::-webkit-scrollbar{display:none}
+.subnav a{flex:none;text-decoration:none;font-size:.88rem;font-weight:600;padding:6px 14px;border-radius:999px;background:var(--paper);border:1px solid var(--line)}
+.subnav a:hover{border-color:var(--ink)}
+.nav .wrap:first-child{display:flex;align-items:center;justify-content:space-between;height:66px;gap:24px}
+
+.nav .subnav{height:auto;justify-content:flex-start;align-items:center}
+
+.logo{white-space:nowrap}
+@media (max-width:420px){.logo{font-size:1.1rem}.navr .langsw{padding:6px 10px}}
+
+.tech-hero{padding:56px 0 24px}
+.tech-hero h1.display{font-size:clamp(2.4rem,6vw,4.4rem);margin:0 0 18px;max-width:16ch}
+.tlist{margin:0;padding-left:20px;color:var(--graphite)}
+.tlist li{margin:6px 0}
+.mgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:20px}
+.mcard{background:var(--paper);border-radius:22px;padding:22px}
+.mcard p{margin:0;color:var(--graphite)}
+.mnum{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--cobalt);color:#fff;font-weight:850;margin-bottom:10px}
+.nav ul a[aria-current]{color:var(--cobalt)}
+@media (max-width:980px){.mgrid{grid-template-columns:1fr 1fr}}
+@media (max-width:520px){.mgrid{grid-template-columns:1fr}}
+
+.gsteps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.gstep{background:var(--paper);border-radius:22px;padding:20px}
+.gstep p{margin:0;color:var(--graphite)}
+.gstep-svg{width:100%;max-width:180px;margin:0 auto 10px;display:block}
+.gchart{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:start}
+.tipbox{background:var(--paper);border-radius:22px;padding:22px}
+.tipbox p{margin:0;color:var(--graphite)}
+.gtable table{min-width:0}
+@media (max-width:980px){.gsteps{grid-template-columns:1fr 1fr}.gchart{grid-template-columns:1fr}}
+@media (max-width:520px){.gsteps{grid-template-columns:1fr}}
+html[lang="ko"] body{font-family:"Archivo","Apple SD Gothic Neo","Pretendard","Malgun Gothic","Noto Sans KR",system-ui,sans-serif;word-break:keep-all}
+html[lang="ko"] .display{letter-spacing:-.03em;line-height:1.12}.langsw{font-weight:700;font-size:.9rem;text-decoration:none;border:2px solid var(--line);border-radius:999px;padding:7px 12px;background:var(--paper);white-space:nowrap}.langsw:hover{border-color:var(--ink)}.navr{display:flex;gap:10px;align-items:center}</style></head><body>
+<div class="announce" id="announce"><span class="msg on">휴대폰으로 발을 스캔하세요. 한 발에 사진 두 장이면 충분해요.</span><span class="msg">지금 예약하세요. 주문이 열릴 때까지 결제되지 않아요.</span><span class="msg">220~310mm 모든 사이즈, 낮은·중간·높은 아치.</span></div><header class="nav"><div class="wrap">
+<a class="logo" href="/" aria-label="FOOT AI 홈"><svg viewBox="0 0 26 26" aria-hidden="true"><rect width="26" height="26" rx="8" fill="#2456E8"/><g fill="#fff" transform="translate(-.75 -.9)"><path d="M10.2 10.6C12.6 9.6 16.2 10.1 17.4 12.2C18.3 13.9 17.6 16.4 17 18.6C16.5 20.6 16.6 23.2 13.8 23.5C11.2 23.8 10.2 22.2 10.4 20.2C10.6 18.6 11.9 17.3 11.4 15.6C11 14.3 9.2 13.9 9 12.4C8.9 11.6 9.4 11 10.2 10.6Z"/><ellipse cx="10.1" cy="7.3" rx="1.6" ry="2.15" transform="rotate(-12 10.1 7.3)"/><ellipse cx="13.2" cy="6.3" rx="1.05" ry="1.25"/><ellipse cx="15.3" cy="6.9" rx=".95" ry="1.1"/><ellipse cx="17" cy="8.2" rx=".85" ry=".95"/><ellipse cx="18.2" cy="10" rx=".75" ry=".82"/></g></svg>FOOT AI</a>
+<nav aria-label="주 메뉴"><ul><li><a href="/shop">쇼핑</a></li><li><a href="/technology">기술</a></li><li><a href="#finder">핏 찾기</a></li><li><a href="#inside">풋베드 구조</a></li><li><a href="#faq">자주 묻는 질문</a></li></ul></nav>
+<div class="navr"><a class="langsw" href="/en/" lang="en" hreflang="en" data-lang-switch="en">English</a><a class="btn btn-primary btn-sm" href="/shop">쇼핑하기</a></div></div>
+<div class="subnav wrap" aria-label="아치별 쇼핑"><a href="/shop/ready-low-arch">낮은 아치</a><a href="/shop/ready-medium-arch">중간 아치</a><a href="/shop/ready-high-arch">높은 아치</a><a href="/shop/custom">커스텀</a><a href="/shop">풋베드 전체 보기</a></div></header><main id="top">
+<section class="vhero" aria-label="FOOT AI 소개">
+<video class="vhero-media" autoplay muted loop playsinline preload="metadata" poster="/media/print-clear.webp" aria-hidden="true"><source src="/media/hero-print.mp4" type="video/mp4"></video>
+<div class="wrap vhero-in"><p class="vhero-kicker">3D 프린팅 풋베드</p>
+<h1 class="display">내 발 그대로, 3D로 출력하는 인솔.</h1>
+<p class="vhero-lede">휴대폰으로 사진 두 장을 찍으세요. 아치와 뒤꿈치를 읽어 꼭 맞는 풋베드를 3D 프린팅해요.</p>
+<div class="hero-ctas"><a class="btn btn-heat" href="/shop">풋베드 쇼핑하기</a><a class="btn btn-onDark" href="#finder">내 핏 찾기</a></div>
+<p class="vhero-note">레디 $100부터 · 220~310mm 모든 사이즈 · 커스텀 $250부터</p></div></section>
+
+<section class="best"><div class="wrap"><div class="row-head"><h2 class="display">FOOT AI 풋베드</h2><a class="arrowlink" href="/shop">풋베드 전체 보기</a></div>
+<div class="pgrid pgrid-4"><article class="pcard" data-type="Ready" data-arch="low" data-best="Walking,Running" data-price="100" data-order="0">
+<a class="pcard-link" href="/shop/ready-low-arch"><span class="badge">재고 배송</span><div class="pcard-img"><svg viewBox="0 0 600 400" role="img" aria-label="FOOT AI 레디 · 낮은 아치" class="art"><defs>
+<pattern id="cready-low-archl" width="16" height="13.86" patternUnits="userSpaceOnUse"><path d="M4 0 L12 0 L16 6.93 L12 13.86 L4 13.86 L0 6.93 Z" fill="none" stroke="#2456E8" stroke-width="1.5"/></pattern>
+<pattern id="cready-low-archd" width="10" height="8.66" patternUnits="userSpaceOnUse"><path d="M2.5 0 L7.5 0 L10 4.33 L7.5 8.66 L2.5 8.66 L0 4.33 Z" fill="none" stroke="#13233A" stroke-width="1.3"/></pattern>
+<clipPath id="cready-low-archc"><path d="M150 572 C112 572 96 545 96 508 C96 462 106 428 104 388 C100 342 92 302 94 258 C96 214 108 184 122 166 C140 146 190 146 204 166 C218 192 216 230 207 272 C198 316 182 356 186 398 C190 440 208 470 208 508 C208 545 190 572 150 572 Z" transform="translate(300 150) rotate(90) scale(1.08) translate(-150 -360)"/></clipPath><clipPath id="cready-low-archp"><path d="M70 344 C68 312 74 300 86 300 L90 330 C150 331 196 321.2 250 314 C300 312 336 330 400 334 C452 336 500 337 536 337 L536 346 L70 346 Z"/></clipPath></defs>
+<g transform="translate(300 150) rotate(90) scale(1.08) translate(-150 -360)"><path d="M150 572 C112 572 96 545 96 508 C96 462 106 428 104 388 C100 342 92 302 94 258 C96 214 108 184 122 166 C140 146 190 146 204 166 C218 192 216 230 207 272 C198 316 182 356 186 398 C190 440 208 470 208 508 C208 545 190 572 150 572 Z" fill="#F4F7FF" stroke="#2456E8" stroke-width="2.4"/></g>
+<g clip-path="url(#cready-low-archc)"><rect x="40" y="60" width="520" height="190" fill="url(#cready-low-archl)"/><rect x="212.2" y="60" width="95.6" height="190" fill="url(#cready-low-archd)" opacity=".9"/><ellipse cx="112" cy="152" rx="32" ry="36" fill="#F4F7FF" stroke="#13233A" stroke-width="1.5"/></g>
+<g clip-path="url(#cready-low-archp)"><rect x="60" y="250" width="490" height="110" fill="#F4F7FF"/><rect x="60" y="250" width="490" height="110" fill="url(#cready-low-archl)"/></g>
+<path d="M70 344 C68 312 74 300 86 300 L90 330 C150 331 196 321.2 250 314 C300 312 336 330 400 334 C452 336 500 337 536 337 L536 346 L70 346 Z" fill="none" stroke="#13233A" stroke-width="2.2"/><path d="M90 330 C150 331 196 321.2 250 314 C300 312 336 330 400 334 C452 336 500 337 536 337" fill="none" stroke="#FF9F1C" stroke-width="4.5" stroke-linecap="round"/>
+<line x1="250" y1="308" x2="250" y2="346" stroke="#52606F" stroke-width="1.2" stroke-dasharray="3 4"/>
+<text x="262" y="312" font-family="Archivo, sans-serif" font-size="15" font-weight="700" fill="#13233A">낮은 아치</text>
+<text x="70" y="378" font-family="Archivo, sans-serif" font-size="13" fill="#52606F">뒤꿈치</text><text x="512" y="378" font-family="Archivo, sans-serif" font-size="13" fill="#52606F">발가락</text></svg></div>
+<h3>FOOT AI 레디 · 낮은 아치</h3><p class="tagline">평평한 발과 얇은 신발에 맞춘 낮고 넓은 아치.</p><p class="bestfor">걷기, 러닝 · 220–310 mm</p></a>
+<div class="pcard-foot"><span class="pprice">$100 <small>한 켤레</small></span><a class="btn btn-ghost btn-sm" href="/shop/ready-low-arch">사이즈 고르기</a></div></article><article class="pcard" data-type="Ready" data-arch="medium" data-best="Walking,Work,Running" data-price="100" data-order="1">
+<a class="pcard-link" href="/shop/ready-medium-arch"><span class="badge">재고 배송</span><div class="pcard-img"><svg viewBox="0 0 600 400" role="img" aria-label="FOOT AI 레디 · 중간 아치" class="art"><defs>
+<pattern id="cready-medium-archl" width="16" height="13.86" patternUnits="userSpaceOnUse"><path d="M4 0 L12 0 L16 6.93 L12 13.86 L4 13.86 L0 6.93 Z" fill="none" stroke="#2456E8" stroke-width="1.5"/></pattern>
+<pattern id="cready-medium-archd" width="10" height="8.66" patternUnits="userSpaceOnUse"><path d="M2.5 0 L7.5 0 L10 4.33 L7.5 8.66 L2.5 8.66 L0 4.33 Z" fill="none" stroke="#13233A" stroke-width="1.3"/></pattern>
+<clipPath id="cready-medium-archc"><path d="M150 572 C112 572 96 545 96 508 C96 462 106 428 104 388 C100 342 92 302 94 258 C96 214 108 184 122 166 C140 146 190 146 204 166 C218 192 216 230 207 272 C198 316 182 356 186 398 C190 440 208 470 208 508 C208 545 190 572 150 572 Z" transform="translate(300 150) rotate(90) scale(1.08) translate(-150 -360)"/></clipPath><clipPath id="cready-medium-archp"><path d="M70 344 C68 312 74 300 86 300 L90 330 C150 331 196 312.4 250 298 C300 296 336 330 400 334 C452 336 500 337 536 337 L536 346 L70 346 Z"/></clipPath></defs>
+<g transform="translate(300 150) rotate(90) scale(1.08) translate(-150 -360)"><path d="M150 572 C112 572 96 545 96 508 C96 462 106 428 104 388 C100 342 92 302 94 258 C96 214 108 184 122 166 C140 146 190 146 204 166 C218 192 216 230 207 272 C198 316 182 356 186 398 C190 440 208 470 208 508 C208 545 190 572 150 572 Z" fill="#F4F7FF" stroke="#2456E8" stroke-width="2.4"/></g>
+<g clip-path="url(#cready-medium-archc)"><rect x="40" y="60" width="520" height="190" fill="url(#cready-medium-archl)"/><rect x="199.4" y="60" width="121.2" height="190" fill="url(#cready-medium-archd)" opacity=".9"/><ellipse cx="112" cy="152" rx="32" ry="36" fill="#F4F7FF" stroke="#13233A" stroke-width="1.5"/></g>
+<g clip-path="url(#cready-medium-archp)"><rect x="60" y="250" width="490" height="110" fill="#F4F7FF"/><rect x="60" y="250" width="490" height="110" fill="url(#cready-medium-archl)"/></g>
+<path d="M70 344 C68 312 74 300 86 300 L90 330 C150 331 196 312.4 250 298 C300 296 336 330 400 334 C452 336 500 337 536 337 L536 346 L70 346 Z" fill="none" stroke="#13233A" stroke-width="2.2"/><path d="M90 330 C150 331 196 312.4 250 298 C300 296 336 330 400 334 C452 336 500 337 536 337" fill="none" stroke="#FF9F1C" stroke-width="4.5" stroke-linecap="round"/>
+<line x1="250" y1="292" x2="250" y2="346" stroke="#52606F" stroke-width="1.2" stroke-dasharray="3 4"/>
+<text x="262" y="296" font-family="Archivo, sans-serif" font-size="15" font-weight="700" fill="#13233A">중간 아치</text>
+<text x="70" y="378" font-family="Archivo, sans-serif" font-size="13" fill="#52606F">뒤꿈치</text><text x="512" y="378" font-family="Archivo, sans-serif" font-size="13" fill="#52606F">발가락</text></svg></div>
+<h3>FOOT AI 레디 · 중간 아치</h3><p class="tagline">발 안쪽에 곡선이 보이는 발을 위한 중간 높이 아치.</p><p class="bestfor">걷기, 업무, 러닝 · 220–310 mm</p></a>
+<div class="pcard-foot"><span class="pprice">$100 <small>한 켤레</small></span><a class="btn btn-ghost btn-sm" href="/shop/ready-medium-arch">사이즈 고르기</a></div></article><article class="pcard" data-type="Ready" data-arch="high" data-best="Walking,Hiking,Work" data-price="100" data-order="2">
+<a class="pcard-link" href="/shop/ready-high-arch"><span class="badge">재고 배송</span><div class="pcard-img"><svg viewBox="0 0 600 400" role="img" aria-label="FOOT AI 레디 · 높은 아치" class="art"><defs>
+<pattern id="cready-high-archl" width="16" height="13.86" patternUnits="userSpaceOnUse"><path d="M4 0 L12 0 L16 6.93 L12 13.86 L4 13.86 L0 6.93 Z" fill="none" stroke="#2456E8" stroke-width="1.5"/></pattern>
+<pattern id="cready-high-archd" width="10" height="8.66" patternUnits="userSpaceOnUse"><path d="M2.5 0 L7.5 0 L10 4.33 L7.5 8.66 L2.5 8.66 L0 4.33 Z" fill="none" stroke="#13233A" stroke-width="1.3"/></pattern>
+<clipPath id="cready-high-archc"><path d="M150 572 C112 572 96 545 96 508 C96 462 106 428 104 388 C100 342 92 302 94 258 C96 214 108 184 122 166 C140 146 190 146 204 166 C218 192 216 230 207 272 C198 316 182 356 186 398 C190 440 208 470 208 508 C208 545 190 572 150 572 Z" transform="translate(300 150) rotate(90) scale(1.08) translate(-150 -360)"/></clipPath><clipPath id="cready-high-archp"><path d="M70 344 C68 312 74 300 86 300 L90 330 C150 331 196 302.5 250 280 C300 278 336 330 400 334 C452 336 500 337 536 337 L536 346 L70 346 Z"/></clipPath></defs>
+<g transform="translate(300 150) rotate(90) scale(1.08) translate(-150 -360)"><path d="M150 572 C112 572 96 545 96 508 C96 462 106 428 104 388 C100 342 92 302 94 258 C96 214 108 184 122 166 C140 146 190 146 204 166 C218 192 216 230 207 272 C198 316 182 356 186 398 C190 440 208 470 208 508 C208 545 190 572 150 572 Z" fill="#F4F7FF" stroke="#2456E8" stroke-width="2.4"/></g>
+<g clip-path="url(#cready-high-archc)"><rect x="40" y="60" width="520" height="190" fill="url(#cready-high-archl)"/><rect x="185" y="60" width="150" height="190" fill="url(#cready-high-archd)" opacity=".9"/><ellipse cx="112" cy="152" rx="32" ry="36" fill="#F4F7FF" stroke="#13233A" stroke-width="1.5"/></g>
+<g clip-path="url(#cready-high-archp)"><rect x="60" y="250" width="490" height="110" fill="#F4F7FF"/><rect x="60" y="250" width="490" height="110" fill="url(#cready-high-archl)"/></g>
+<path d="M70 344 C68 312 74 300 86 300 L90 330 C150 331 196 302.5 250 280 C300 278 336 330 400 334 C452 336 500 337 536 337 L536 346 L70 346 Z" fill="none" stroke="#13233A" stroke-width="2.2"/><path d="M90 330 C150 331 196 302.5 250 280 C300 278 336 330 400 334 C452 336 500 337 536 337" fill="none" stroke="#FF9F1C" stroke-width="4.5" stroke-linecap="round"/>
+<line x1="250" y1="274" x2="250" y2="346" stroke="#52606F" stroke-width="1.2" stroke-dasharray="3 4"/>
+<text x="262" y="278" font-family="Archivo, sans-serif" font-size="15" font-weight="700" fill="#13233A">높은 아치</text>
+<text x="70" y="378" font-family="Archivo, sans-serif" font-size="13" fill="#52606F">뒤꿈치</text><text x="512" y="378" font-family="Archivo, sans-serif" font-size="13" fill="#52606F">발가락</text></svg></div>
+<h3>FOOT AI 레디 · 높은 아치</h3><p class="tagline">아치가 높은 발밑 빈 공간을 채워 주는 높은 아치.</p><p class="bestfor">걷기, 등산, 업무 · 220–310 mm</p></a>
+<div class="pcard-foot"><span class="pprice">$100 <small>한 켤레</small></span><a class="btn btn-ghost btn-sm" href="/shop/ready-high-arch">사이즈 고르기</a></div></article><article class="pcard pcard-custom" data-type="Custom" data-arch="scan" data-best="Running,Work,Walking,Hiking" data-price="250" data-order="3">
+<a class="pcard-link" href="/shop/custom"><span class="badge">주문 후 출력</span><div class="pcard-img"><svg viewBox="0 0 600 400" role="img" aria-label="FOOT AI 커스텀" class="art"><defs>
+<pattern id="ccustoml" width="16" height="13.86" patternUnits="userSpaceOnUse"><path d="M4 0 L12 0 L16 6.93 L12 13.86 L4 13.86 L0 6.93 Z" fill="none" stroke="#13233A" stroke-width="1.5"/></pattern>
+<pattern id="ccustomd" width="10" height="8.66" patternUnits="userSpaceOnUse"><path d="M2.5 0 L7.5 0 L10 4.33 L7.5 8.66 L2.5 8.66 L0 4.33 Z" fill="none" stroke="#FF9F1C" stroke-width="1.3"/></pattern>
+<clipPath id="ccustomc"><path d="M150 572 C112 572 96 545 96 508 C96 462 106 428 104 388 C100 342 92 302 94 258 C96 214 108 184 122 166 C140 146 190 146 204 166 C218 192 216 230 207 272 C198 316 182 356 186 398 C190 440 208 470 208 508 C208 545 190 572 150 572 Z" transform="translate(300 150) rotate(90) scale(1.08) translate(-150 -360)"/></clipPath><clipPath id="ccustomp"><path d="M70 344 C68 312 74 300 86 300 L90 330 C150 331 196 311.3 250 296 C300 294 336 330 400 334 C452 336 500 337 536 337 L536 346 L70 346 Z"/></clipPath></defs>
+<g transform="translate(300 150) rotate(90) scale(1.08) translate(-150 -360)"><path d="M150 572 C112 572 96 545 96 508 C96 462 106 428 104 388 C100 342 92 302 94 258 C96 214 108 184 122 166 C140 146 190 146 204 166 C218 192 216 230 207 272 C198 316 182 356 186 398 C190 440 208 470 208 508 C208 545 190 572 150 572 Z" fill="#FFF6EA" stroke="#13233A" stroke-width="2.4"/></g>
+<g clip-path="url(#ccustomc)"><rect x="40" y="60" width="520" height="190" fill="url(#ccustoml)"/><rect x="197.8" y="60" width="124.4" height="190" fill="url(#ccustomd)" opacity=".9"/><ellipse cx="112" cy="152" rx="32" ry="36" fill="#FFF6EA" stroke="#13233A" stroke-width="1.5"/></g>
+<g clip-path="url(#ccustomp)"><rect x="60" y="250" width="490" height="110" fill="#FFF6EA"/><rect x="60" y="250" width="490" height="110" fill="url(#ccustoml)"/></g>
+<path d="M70 344 C68 312 74 300 86 300 L90 330 C150 331 196 311.3 250 296 C300 294 336 330 400 334 C452 336 500 337 536 337 L536 346 L70 346 Z" fill="none" stroke="#13233A" stroke-width="2.2"/><path d="M90 330 C150 331 196 311.3 250 296 C300 294 336 330 400 334 C452 336 500 337 536 337" fill="none" stroke="#FF9F1C" stroke-width="4.5" stroke-linecap="round"/>
+<line x1="250" y1="290" x2="250" y2="346" stroke="#52606F" stroke-width="1.2" stroke-dasharray="3 4"/>
+<text x="262" y="294" font-family="Archivo, sans-serif" font-size="15" font-weight="700" fill="#13233A">스캔으로 만든 아치</text>
+<text x="70" y="378" font-family="Archivo, sans-serif" font-size="13" fill="#52606F">뒤꿈치</text><text x="512" y="378" font-family="Archivo, sans-serif" font-size="13" fill="#52606F">발가락</text></svg></div>
+<h3>FOOT AI 커스텀</h3><p class="tagline">휴대폰 사진으로 양발을 따로 설계해 내 발에 맞춰 출력해요.</p><p class="bestfor">러닝, 업무, 걷기, 등산 · 스캔으로 사이즈 측정</p></a>
+<div class="pcard-foot"><span class="pprice">$250 <small>한 켤레</small></span><a class="btn btn-heat btn-sm" href="/shop/custom">커스텀 보기</a></div></article></div></div></section>
+
+<section class="stories"><div class="wrap">
+<article class="story"><div class="story-img"><img src="/media/scan-foot.webp" width="884" height="1920" alt="" loading="lazy" decoding="async"></div>
+<div class="story-txt"><h2 class="display">휴대폰이 곧 스캐너예요.</h2><p class="lede">종이 위에 서서 한 발에 사진 두 장. 가이드가 사진마다 확인해 주니 헤맬 일이 없어요.</p><a class="btn btn-primary" href="#finder">내 핏 찾기</a></div></article><article class="story flip"><div class="story-img wide"><img src="/media/slicer-zones.webp" width="1400" height="400" alt="" loading="lazy" decoding="async"></div>
+<div class="story-txt"><h2 class="display">내 아치에 맞춰 설계해요.</h2><p class="lede">스캔에서 읽은 압력 구역이 격자 밀도가 돼요. 아치 아래는 단단하게, 발이 휘는 곳은 부드럽게.</p><a class="btn btn-primary" href="#inside">풋베드 구조 보기</a></div></article><article class="story"><div class="story-img"><img src="/media/print-red.webp" width="900" height="1600" alt="" loading="lazy" decoding="async"></div>
+<div class="story-txt"><h2 class="display">부드러운 TPU로 출력해요.</h2><p class="lede">한 켤레씩 우리 랩에서 유연한 한 덩어리로 3D 출력하고, 커버를 씌워 집으로 보내 드려요.</p><a class="btn btn-primary" href="/shop">풋베드 쇼핑하기</a></div></article>
+</div></section>
+
+<section id="shop"><div class="wrap">
+<h2 class="display">꼭 맞는 풋베드를 만나는 두 가지 방법.</h2>
+<p class="lede">레디는 미리 출력해 둔 모양 중에서 골라 드리고, 커스텀은 내 스캔으로 설계해 나만을 위해 출력해요.</p>
+<div class="products-grid">
+<article class="product ready" aria-labelledby="readyTitle"><span class="tag">2분 만에 매칭</span><h3 id="readyTitle">FOOT AI 레디</h3><div class="price">$100 <small>한 켤레</small></div>
+<p>낮은·중간·높은 아치, 220~310mm 모든 사이즈로 미리 출력한 격자 풋베드예요. 핏 찾기가 내 발에 가장 가까운 것을 골라 드려요.</p>
+<ul><li><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><circle cx="9" cy="9" r="9" fill="#2456E8"/><path d="M5 9.3l2.6 2.5L13 6.4" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round"/></svg>낮은·중간·높은 아치</li><li><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><circle cx="9" cy="9" r="9" fill="#2456E8"/><path d="M5 9.3l2.6 2.5L13 6.4" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round"/></svg>220~310mm, 5mm 단위 모든 사이즈</li><li><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><circle cx="9" cy="9" r="9" fill="#2456E8"/><path d="M5 9.3l2.6 2.5L13 6.4" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round"/></svg>재고에서 바로 배송</li><li><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><circle cx="9" cy="9" r="9" fill="#2456E8"/><path d="M5 9.3l2.6 2.5L13 6.4" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round"/></svg>양발 모양이 비슷한 분께 추천</li></ul>
+<a class="btn btn-primary" href="/shop?type=Ready">레디 풋베드 보기</a></article>
+<article class="product custom" aria-labelledby="customTitle"><span class="tag">내 스캔으로 출력</span><h3 id="customTitle">FOOT AI 커스텀</h3><div class="price">$250 <small>한 켤레</small></div>
+<p>휴대폰 사진으로 양발 각각의 3D 모델을 만들고, 왼쪽과 오른쪽 풋베드를 따로 설계해 주문 후 출력해요.</p>
+<ul><li><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><circle cx="9" cy="9" r="9" fill="#FF9F1C"/><path d="M5 9.3l2.6 2.5L13 6.4" stroke="#13233A" stroke-width="2" fill="none" stroke-linecap="round"/></svg>스캔으로 만든 아치와 뒤꿈치 컵</li><li><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><circle cx="9" cy="9" r="9" fill="#FF9F1C"/><path d="M5 9.3l2.6 2.5L13 6.4" stroke="#13233A" stroke-width="2" fill="none" stroke-linecap="round"/></svg>왼발·오른발 따로 설계</li><li><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><circle cx="9" cy="9" r="9" fill="#FF9F1C"/><path d="M5 9.3l2.6 2.5L13 6.4" stroke="#13233A" stroke-width="2" fill="none" stroke-linecap="round"/></svg>활동에 맞춘 격자 단단함</li><li><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><circle cx="9" cy="9" r="9" fill="#FF9F1C"/><path d="M5 9.3l2.6 2.5L13 6.4" stroke="#13233A" stroke-width="2" fill="none" stroke-linecap="round"/></svg>스캔 저장으로 쉬운 재주문</li></ul>
+<a class="btn btn-heat" href="/shop/custom">커스텀 보기</a></article></div>
+</div></section>
+
+<section id="how" style="padding-top:24px"><div class="wrap how-grid"><div class="how-video"><video controls preload="none" playsinline width="360" height="640" poster="/media/promo-poster.webp"><source src="/media/promo-45s.mp4" type="video/mp4"></video><p class="fine">45초 · 소리 켜고 보세요 · 영상 자막은 영어예요</p></div><div>
+<h2 class="display">사진 두 장에서 출력까지.</h2><div class="steps steps-v">
+<div class="step"><div class="step-num" aria-hidden="true">1</div><h3>발 사진 찍기</h3><p class="muted">종이 위에 서서 한 발에 사진 두 장씩 찍어요. 다시 찍어야 할 사진은 가이드가 알려 드려요.</p></div>
+<div class="step"><div class="step-num" aria-hidden="true">2</div><h3>풋베드 설계</h3><p class="muted">FOOT AI가 사진에서 길이, 발볼, 아치를 재서 풋베드 모양을 만들어요. 레디는 가장 가까운 프로필로 매칭해요.</p></div>
+<div class="step"><div class="step-num" aria-hidden="true">3</div><h3>출력과 배송</h3><p class="muted">커스텀 풋베드는 유연한 TPU 격자로 3D 출력하고, 커버를 씌워 보내 드려요.</p></div></div></div></div></section>
+
+<section id="finder" style="padding-top:24px"><div class="wrap"><div class="finder"><div>
+<h2 class="display">어떤 걸 골라야 할지 모르겠다면?</h2><p class="lede" style="margin-bottom:0">질문 네 개면 레디와 커스텀 중, 그리고 어떤 아치가 맞는지 추천해 드려요.</p></div>
+<div><div class="finder-progress" aria-hidden="true"><span id="progress"></span></div><form id="finderForm" novalidate>
+<div class="q active"><fieldset><legend>주로 어디서 신으세요?</legend><div class="options">
+<div class="opt"><input type="radio" name="activity" id="a1" value="run"><label for="a1">러닝<span>러닝화, 트레일화</span></label></div><div class="opt"><input type="radio" name="activity" id="a2" value="work"><label for="a2">일하면서 오래 서 있어요<span>근무화, 부츠, 안전화</span></label></div><div class="opt"><input type="radio" name="activity" id="a3" value="walk"><label for="a3">일상 걷기<span>운동화, 캐주얼화</span></label></div><div class="opt"><input type="radio" name="activity" id="a4" value="hike"><label for="a4">등산<span>울퉁불퉁한 길, 등산화</span></label></div></div></fieldset></div>
+<div class="q"><fieldset><legend>서 있을 때 아치는 어떤 모양인가요?</legend><div class="options">
+<div class="opt"><input type="radio" name="arch" id="b1" value="low"><label for="b1">낮거나 평평해요<span>발바닥 대부분이 바닥에 닿아요</span></label></div><div class="opt"><input type="radio" name="arch" id="b2" value="medium"><label for="b2">중간이에요<span>안쪽에 곡선이 보여요</span></label></div><div class="opt"><input type="radio" name="arch" id="b3" value="high"><label for="b3">높아요<span>뒤꿈치와 앞꿈치만 닿아요</span></label></div><div class="opt"><input type="radio" name="arch" id="b4" value="unsure"><label for="b4">잘 모르겠어요<span>스캔이 대신 재 드려요</span></label></div></div></fieldset></div>
+<div class="q"><fieldset><legend>시중 인솔이 잘 맞았나요?</legend><div class="options">
+<div class="opt"><input type="radio" name="fit" id="c1" value="ok"><label for="c1">대체로 맞았어요<span>더 잘 만든 걸 원해요</span></label></div><div class="opt"><input type="radio" name="fit" id="c2" value="no"><label for="c2">잘 안 맞았어요<span>아치 위치가 어긋나요</span></label></div><div class="opt"><input type="radio" name="fit" id="c3" value="diff"><label for="c3">양발이 달라요<span>왼발과 오른발 모양이 달라요</span></label></div><div class="opt"><input type="radio" name="fit" id="c4" value="never"><label for="c4">써 본 적 없어요<span>이번이 처음이에요</span></label></div></div></fieldset></div>
+<div class="q"><fieldset><legend><label for="fSize">발 길이(사이즈)는요?</label></legend>
+<select id="fSize" class="sizeselect"><option value="">사이즈 선택 (mm)</option><option value="220">220 mm · US 여 5 · 남 4</option><option value="225">225 mm · US 여 5.5 · 남 4.5</option><option value="230">230 mm · US 여 6 · 남 5</option><option value="235">235 mm · US 여 6.5 · 남 5.5</option><option value="240">240 mm · US 여 7 · 남 6</option><option value="245">245 mm · US 여 7.5 · 남 6.5</option><option value="250">250 mm · US 여 8 · 남 7</option><option value="255">255 mm · US 여 8.5 · 남 7.5</option><option value="260">260 mm · US 여 9 · 남 8</option><option value="265">265 mm · US 여 9.5 · 남 8.5</option><option value="270">270 mm · US 여 10 · 남 9</option><option value="275">275 mm · US 여 10.5 · 남 9.5</option><option value="280">280 mm · US 여 11 · 남 10</option><option value="285">285 mm · US 여 11.5 · 남 10.5</option><option value="290">290 mm · US 여 12 · 남 11</option><option value="295">295 mm · US 여 12.5 · 남 11.5</option><option value="300">300 mm · US 여 13 · 남 12</option><option value="305">305 mm · US 여 13.5 · 남 12.5</option><option value="310">310 mm · US 여 14 · 남 13</option><option value="unsure">잘 모르겠어요 — 나중에 잴게요</option></select>
+<p class="muted" style="font-size:.92rem;margin:10px 0 0">발 길이(mm) 기준이에요. 평소 신는 신발 사이즈(예: 250)와 거의 같아요. <a href="/size-guide">재는 방법</a></p></fieldset></div>
+<div class="result" id="result" aria-live="polite"></div>
+<div class="finder-nav"><button type="button" class="linkbtn" id="backBtn" disabled>이전</button><span class="muted" id="stepLabel" aria-live="polite">질문 1 / 4</span><button type="button" class="btn btn-primary btn-sm" id="nextBtn">다음</button></div>
+</form></div></div></div></section>
+
+<section id="activities" style="padding-top:24px"><div class="wrap"><h2 class="display">움직임에 맞춰 조정해요.</h2>
+<p class="lede">같은 스캔이라도 격자는 달라요. 신을 신발에 맞춰 뒤꿈치 컵 깊이와 단단함을 바꿔요.</p><div class="activities">
+<a class="activity" href="/shop?best=Running"><svg viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="22" fill="#DCE5FF"/><path d="M13 29c4 0 6-2 8-6s4-8 10-8" fill="none" stroke="#2456E8" stroke-width="3" stroke-linecap="round"/><circle cx="31" cy="15" r="3" fill="#2456E8"/></svg><h3>러닝</h3><p>얇은 두께와 부드러운 앞꿈치로 러닝화 안에 쏙 들어가요.</p></a><a class="activity" href="/shop?best=Work"><svg viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="22" fill="#FFE2B8"/><rect x="12" y="20" width="20" height="11" rx="3" fill="none" stroke="#13233A" stroke-width="3"/><path d="M17 20v-4h10v4" fill="none" stroke="#13233A" stroke-width="3"/></svg><h3>오래 서서 일할 때</h3><p>깊은 뒤꿈치 컵과 단단한 아치로 근무화와 안전화에 맞춰요.</p></a><a class="activity" href="/shop?best=Walking"><svg viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="22" fill="#DCE5FF"/><path d="M15 30l5-16M24 30l5-16" stroke="#2456E8" stroke-width="3" stroke-linecap="round"/></svg><h3>일상 걷기</h3><p>운동화와 캐주얼화를 오가며 쓰기 좋은 균형 잡힌 받침.</p></a><a class="activity" href="/shop?best=Hiking"><svg viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="22" fill="#FFE2B8"/><path d="M10 31l9-14 6 9 4-5 6 10z" fill="none" stroke="#13233A" stroke-width="3" stroke-linejoin="round"/></svg><h3>등산</h3><p>단단한 중간부와 뒤꿈치 컵이 울퉁불퉁한 길에서 발을 안정적으로 잡아 줘요.</p></a></div></div></section>
+
+<section id="inside" style="padding-top:24px"><div class="wrap inside"><div class="scan-stage"><div class="scan-toggle" role="group" aria-label="보기 전환"><button type="button" aria-pressed="true" data-view="scan">내 스캔</button><button type="button" aria-pressed="false" data-view="insole">내 인솔</button></div>
+<svg class="scan-svg draw" id="scanSvg" viewBox="60 60 180 535" role="img" aria-labelledby="scanTitle">
+        <title id="scanTitle">발뒤꿈치와 앞꿈치에 압력이 표시된 발 스캔 등고선이 격자 인솔로 바뀌는 그림</title>
+        <defs>
+          <path id="foot" d="M150 585 C104 585 84 552 84 508 C84 458 96 424 93 384 C89 336 80 296 82 250 C84 205 96 172 112 152 C132 128 196 128 214 150 C230 178 228 222 218 270 C208 316 192 356 196 398 C200 440 220 470 220 508 C220 552 198 585 150 585 Z"/>
+          <path id="sole" d="M150 572 C112 572 96 545 96 508 C96 462 106 428 104 388 C100 342 92 302 94 258 C96 214 108 184 122 166 C140 146 190 146 204 166 C218 192 216 230 207 272 C198 316 182 356 186 398 C190 440 208 470 208 508 C208 545 190 572 150 572 Z"/>
+          <clipPath id="soleClip"><use href="#sole"/></clipPath>
+          <radialGradient id="hot" cx="50%" cy="50%" r="50%">
+            <stop offset="0" stop-color="#FF9F1C" stop-opacity=".95"/>
+            <stop offset=".55" stop-color="#FF9F1C" stop-opacity=".45"/>
+            <stop offset="1" stop-color="#FF9F1C" stop-opacity="0"/>
+          </radialGradient>
+          <pattern id="lattice" width="18" height="15.6" patternUnits="userSpaceOnUse">
+            <path d="M4.5 0 L13.5 0 L18 7.8 L13.5 15.6 L4.5 15.6 L0 7.8 Z" fill="none" stroke="#2456E8" stroke-width="1.6"/>
+          </pattern>
+          <pattern id="latticeDense" width="11" height="9.5" patternUnits="userSpaceOnUse">
+            <path d="M2.75 0 L8.25 0 L11 4.75 L8.25 9.5 L2.75 9.5 L0 4.75 Z" fill="none" stroke="#13233A" stroke-width="1.3"/>
+          </pattern>
+        </defs>
+
+        <g class="heatmap">
+          <ellipse cx="152" cy="512" rx="62" ry="58" fill="url(#hot)"/>
+          <ellipse cx="180" cy="196" rx="44" ry="38" fill="url(#hot)"/>
+          <ellipse cx="122" cy="214" rx="36" ry="32" fill="url(#hot)"/>
+          <ellipse cx="104" cy="390" rx="18" ry="54" fill="url(#hot)" opacity=".55"/>
+        </g>
+
+        <g>
+          <use href="#foot" class="contour outer"/>
+          <use href="#foot" class="contour" transform="translate(150 360) scale(.86) translate(-150 -360)"/>
+          <use href="#foot" class="contour" transform="translate(150 360) scale(.72) translate(-150 -360)"/>
+          <use href="#foot" class="contour" transform="translate(150 360) scale(.58) translate(-150 -360)"/>
+          <use href="#foot" class="contour" transform="translate(150 360) scale(.44) translate(-150 -360)"/>
+        </g>
+
+        <g class="toes" fill="none" stroke="#13233A" stroke-width="2">
+          <ellipse cx="200" cy="104" rx="22" ry="28"/>
+          <ellipse cx="163" cy="94" rx="13" ry="17"/>
+          <ellipse cx="136" cy="100" rx="11" ry="15"/>
+          <ellipse cx="113" cy="114" rx="10" ry="13"/>
+          <ellipse cx="96" cy="134" rx="9" ry="11"/>
+        </g>
+
+        <g class="insole">
+          <use href="#sole" fill="#F4F7FF" stroke="#2456E8" stroke-width="2.5"/>
+          <g clip-path="url(#soleClip)">
+            <rect x="80" y="140" width="150" height="440" fill="url(#lattice)"/>
+            <rect x="80" y="330" width="150" height="120" fill="url(#latticeDense)" opacity=".9"/>
+            <ellipse cx="152" cy="515" rx="46" ry="42" fill="#F4F7FF" stroke="#13233A" stroke-width="1.6"/>
+            <ellipse cx="152" cy="515" rx="30" ry="27" fill="none" stroke="#13233A" stroke-width="1.2" stroke-dasharray="3 4"/>
+          </g>
+        </g>
+      </svg><p class="scan-caption" id="scanCaption" aria-live="polite">발뒤꿈치와 앞꿈치에 압력이 가장 많이 실려요.</p></div><div>
+<h2 class="display">한 번의 출력, 세 가지 역할.</h2><p class="lede" style="margin-bottom:0">아치 패드를 따로 붙이지 않아요. 뒤꿈치부터 발가락까지 격자 밀도가 달라져 구역마다 제 역할을 해요.</p>
+<div class="zones"><div class="zone"><div class="zone-mark" aria-hidden="true">1</div><div><h3>뒤꿈치 컵</h3><p>깊은 컵이 뒤꿈치를 감싸 발을 가운데로 잡아 줘요.</p></div></div>
+<div class="zone"><div class="zone-mark" aria-hidden="true">2</div><div><h3>아치</h3><p>평균 발이 아닌, 내 스캔이 보여 준 아치 자리에 촘촘한 격자를 놓아요.</p></div></div>
+<div class="zone"><div class="zone-mark" aria-hidden="true">3</div><div><h3>앞꿈치</h3><p>성글고 얇은 격자가 발가락과 함께 휘고 신발 안에 잘 들어가요.</p></div></div></div></div></div></section>
+
+<section class="lab" style="padding-top:24px"><div class="wrap"><h2 class="display">FOOT AI 랩에서.</h2><p class="lede">모든 풋베드는 작은 팀이 직접 설계하고, 출력하고, 마감해요.</p></div>
+<div class="lab-strip"><figure><img src="/media/design-sketch.webp" width="900" height="1200" alt="윤곽 스케치" loading="lazy" decoding="async"><figcaption>윤곽 스케치</figcaption></figure><figure><img src="/media/design-slicer.webp" width="900" height="1600" alt="슬라이서 속 압력 구역" loading="lazy" decoding="async"><figcaption>슬라이서 속 압력 구역</figcaption></figure><figure><img src="/media/printing-bed.webp" width="900" height="1600" alt="격자 출력" loading="lazy" decoding="async"><figcaption>격자 출력</figcaption></figure><figure><img src="/media/print-machine.webp" width="900" height="1600" alt="작업 중인 프린터" loading="lazy" decoding="async"><figcaption>작업 중인 프린터</figcaption></figure><figure><img src="/media/insoles-red.webp" width="1050" height="1400" alt="완성된 풋베드" loading="lazy" decoding="async"><figcaption>완성된 풋베드</figcaption></figure><figure><img src="/media/lab-bench.webp" width="900" height="1200" alt="우리 작업대" loading="lazy" decoding="async"><figcaption>우리 작업대</figcaption></figure></div></section>
+
+<section id="compare" style="padding-top:24px"><div class="wrap"><h2 class="display">FOOT AI의 자리.</h2><p class="lede">약국 인솔보다 꼭 맞고, 병원 예약은 필요 없어요.</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="비교표"><table><thead><tr><td></td><th scope="col">시중 인솔</th><th scope="col" class="col-us">FOOT AI 레디</th><th scope="col" class="col-us2">FOOT AI 커스텀</th><th scope="col">병원 맞춤 깔창</th></tr></thead><tbody>
+<tr><th scope="row">보통 가격</th><td>$20–90</td><td class="col-us"><strong>$100</strong></td><td class="col-us2"><strong>$250</strong></td><td>$300–800</td></tr>
+<tr><th scope="row">모양</th><td>사이즈별 평균 모양 하나</td><td class="col-us">낮은·중간·높은 아치, 모든 사이즈</td><td class="col-us2">내 스캔으로, 양발 따로</td><td>본뜨기나 병원 스캔으로</td></tr>
+<tr><th scope="row">구매 방법</th><td>매장에서 구매</td><td class="col-us">온라인 핏 찾기</td><td class="col-us2">집에서 휴대폰 사진</td><td>예약 후 방문</td></tr>
+<tr><th scope="row">소재</th><td>성형 폼</td><td class="col-us">3D 출력 TPU 격자</td><td class="col-us2">3D 출력 TPU 격자</td><td>제작소마다 다름</td></tr></tbody></table></div>
+<p class="fine">시중 인솔과 병원 맞춤 깔창 가격은 GoodRx와 RunRepeat이 소개한 미국 일반 소매가 범위예요.</p></div></section>
+
+<section style="padding-top:24px"><div class="wrap"><div class="promise"><div><h2 class="display">편하지 않으면, 다시 맞춰 드려요.</h2><p>몇 주 신어 보세요. 핏이 어긋나면 느낌을 알려 주세요. 설계를 조정해 드려요.</p></div>
+<ul><li><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><circle cx="11" cy="11" r="11" fill="#fff"/><path d="M6 11.3l3.2 3L16 7.6" stroke="#2456E8" stroke-width="2.4" fill="none" stroke-linecap="round"/></svg>60일 핏 보장</li><li><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><circle cx="11" cy="11" r="11" fill="#fff"/><path d="M6 11.3l3.2 3L16 7.6" stroke="#2456E8" stroke-width="2.4" fill="none" stroke-linecap="round"/></svg>커스텀 1회 무료 조정</li><li><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><circle cx="11" cy="11" r="11" fill="#fff"/><path d="M6 11.3l3.2 3L16 7.6" stroke="#2456E8" stroke-width="2.4" fill="none" stroke-linecap="round"/></svg>재주문을 위한 스캔 저장</li></ul></div></div></section>
+
+<section id="faq" style="padding-top:24px"><div class="wrap"><h2 class="display">자주 묻는 질문</h2><div class="faq"><details><summary>레디와 커스텀은 무엇이 다른가요?</summary><p>레디는 낮은·중간·높은 세 가지 아치와 220~310mm 모든 사이즈로 미리 출력해 둔 풋베드예요. 핏 찾기가 가장 가까운 것을 골라 드려요. 커스텀은 내 사진으로 왼발과 오른발을 따로 설계해 주문 후 출력해요.</p></details>
+<details><summary>사이즈는 어떻게 고르나요?</summary><p>사이즈는 발 길이(mm)예요. 220~310mm까지 5mm 단위로 있어요. 종이 위에 서서 뒤꿈치와 가장 긴 발가락 끝을 표시하고 길이를 재 보세요. 사이즈 표에 US 사이즈도 참고로 나와 있어요.</p></details>
+<details><summary>휴대폰 사진은 어떻게 찍나요?</summary><p>흰 종이 위에 서서 한 발씩 위와 옆에서 사진을 찍어요. 종이가 크기 기준이 되어 길이를 정확히 잴 수 있어요. 가이드가 사진마다 확인하고, 흐리거나 발이 잘리면 다시 찍도록 알려 드려요.</p></details>
+<details><summary>내 발 사진은 어떻게 관리되나요?</summary><p>비공개 저장소에 보관하고 풋베드 설계에만 써요. 판매하거나 광고에 쓰지 않아요. 언제든 사진과 스캔 삭제를 요청할 수 있어요. 자세한 내용은 <a href="/privacy">개인정보 처리방침</a>에 있어요.</p></details>
+<details><summary>무엇으로 만드나요?</summary><p>유연한 TPU 격자를 한 덩어리로 3D 출력하고, 위에 원단 커버를 씌워요. 받쳐 줄 곳은 격자가 촘촘하고, 휘어야 할 곳은 성글어요.</p></details>
+<details><summary>내 신발에 들어가나요?</summary><p>깔창을 뺄 수 있는 신발에 가장 잘 맞아요. 원래 깔창을 빼고 그 자리에 FOOT AI를 넣으면 돼요. 아주 얇은 구두나 하이힐은 공간이 부족할 수 있어요.</p></details>
+<details><summary>치료용 제품인가요?</summary><p>아니요. FOOT AI 풋베드는 착용감과 핏을 위한 제품이에요. 발 통증이 계속되거나 당뇨, 진단받은 발 질환이 있다면 의사나 전문의와 상담하세요.</p></details>
+<details><summary>배송은 얼마나 걸리나요?</summary><p>레디는 재고에서 바로 보내요. 커스텀은 사진을 받은 뒤 출력하므로 조금 더 걸려요. 주문하면 도착 예정일을 이메일로 알려 드려요.</p></details></div></div></section>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"레디와 커스텀은 무엇이 다른가요?","acceptedAnswer":{"@type":"Answer","text":"레디는 낮은·중간·높은 세 가지 아치와 220~310mm 모든 사이즈로 미리 출력해 둔 풋베드예요. 핏 찾기가 가장 가까운 것을 골라 드려요. 커스텀은 내 사진으로 왼발과 오른발을 따로 설계해 주문 후 출력해요."}},{"@type":"Question","name":"사이즈는 어떻게 고르나요?","acceptedAnswer":{"@type":"Answer","text":"사이즈는 발 길이(mm)예요. 220~310mm까지 5mm 단위로 있어요. 종이 위에 서서 뒤꿈치와 가장 긴 발가락 끝을 표시하고 길이를 재 보세요. 사이즈 표에 US 사이즈도 참고로 나와 있어요."}},{"@type":"Question","name":"휴대폰 사진은 어떻게 찍나요?","acceptedAnswer":{"@type":"Answer","text":"흰 종이 위에 서서 한 발씩 위와 옆에서 사진을 찍어요. 종이가 크기 기준이 되어 길이를 정확히 잴 수 있어요. 가이드가 사진마다 확인하고, 흐리거나 발이 잘리면 다시 찍도록 알려 드려요."}},{"@type":"Question","name":"내 발 사진은 어떻게 관리되나요?","acceptedAnswer":{"@type":"Answer","text":"비공개 저장소에 보관하고 풋베드 설계에만 써요. 판매하거나 광고에 쓰지 않아요. 언제든 사진과 스캔 삭제를 요청할 수 있어요. 자세한 내용은 개인정보 처리방침에 있어요."}},{"@type":"Question","name":"무엇으로 만드나요?","acceptedAnswer":{"@type":"Answer","text":"유연한 TPU 격자를 한 덩어리로 3D 출력하고, 위에 원단 커버를 씌워요. 받쳐 줄 곳은 격자가 촘촘하고, 휘어야 할 곳은 성글어요."}},{"@type":"Question","name":"내 신발에 들어가나요?","acceptedAnswer":{"@type":"Answer","text":"깔창을 뺄 수 있는 신발에 가장 잘 맞아요. 원래 깔창을 빼고 그 자리에 FOOT AI를 넣으면 돼요. 아주 얇은 구두나 하이힐은 공간이 부족할 수 있어요."}},{"@type":"Question","name":"치료용 제품인가요?","acceptedAnswer":{"@type":"Answer","text":"아니요. FOOT AI 풋베드는 착용감과 핏을 위한 제품이에요. 발 통증이 계속되거나 당뇨, 진단받은 발 질환이 있다면 의사나 전문의와 상담하세요."}},{"@type":"Question","name":"배송은 얼마나 걸리나요?","acceptedAnswer":{"@type":"Answer","text":"레디는 재고에서 바로 보내요. 커스텀은 사진을 받은 뒤 출력하므로 조금 더 걸려요. 주문하면 도착 예정일을 이메일로 알려 드려요."}}]}</script>
+</main><footer><div class="wrap"><div><h2 class="display" style="font-size:2rem">출시 소식 받기</h2><p>주문이 열리고 내 사이즈가 준비되면 이메일로 알려드릴게요.</p>
+<form class="signup" id="signupForm" novalidate><label for="signupEmail" class="sr-only">이메일</label><input type="email" id="signupEmail" name="email" placeholder="you@example.com" required autocomplete="email"><input type="text" name="website" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true"><button class="btn btn-heat" type="submit">알림 받기</button></form>
+<div class="form-msg" id="signupMsg" aria-live="polite"></div></div>
+<div class="foot-links"><a href="/shop">전체 상품</a><a href="/#finder">핏 찾기</a><a href="/technology">기술</a><a href="/size-guide">사이즈 가이드</a><a href="/shop/ready-low-arch">낮은 아치</a><a href="/shop/ready-medium-arch">중간 아치</a><a href="/shop/ready-high-arch">높은 아치</a><a href="/shop/custom">커스텀</a><a href="/privacy">개인정보 처리방침</a><a href="/terms">이용약관</a></div>
+<div class="legal">© 2026 FOOT AI by ILPRO AI. FOOT AI 풋베드는 의료기기가 아니며, 질환의 진단이나 치료를 위한 제품이 아닙니다. <a href="/privacy">개인정보</a> · <a href="/terms">약관</a></div></div></footer><dialog id="reserveDialog" aria-labelledby="reserveTitle"><button class="dialog-close" type="button" aria-label="닫기" id="closeDialog">×</button>
+<h3 id="reserveTitle">내 풋베드 예약하기</h3><p class="muted">이메일을 남기면 주문이 열릴 때 결제 링크를 보내드려요. 지금은 결제되지 않아요.</p>
+<form id="reserveForm" novalidate><input type="hidden" name="product" id="reserveProduct"><input type="hidden" name="profile" id="reserveProfile"><p class="reserve-sum" id="reserveSum"></p>
+<label for="reserveEmail" style="font-weight:600">이메일</label><input type="email" id="reserveEmail" name="email" required autocomplete="email" placeholder="you@example.com">
+<input type="text" name="website" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+<button class="btn btn-primary" type="submit">예약하기</button>
+<p class="dialog-note">이메일은 예약과 출시 소식에만 사용해요. <a href="/privacy">개인정보 처리방침</a></p>
+<div class="form-msg" id="reserveMsg" style="color:#B45309" aria-live="polite"></div></form></dialog>
+<dialog id="sizeDialog" aria-labelledby="sizeTitle"><button class="dialog-close" type="button" aria-label="닫기" data-close>×</button>
+<h3 id="sizeTitle">사이즈 표</h3><p class="muted"><a href="/size-guide">발 길이 재는 방법 보기</a></p><p class="muted">사이즈는 발 길이(mm) 기준이에요. 종이 위에 서서 뒤꿈치와 가장 긴 발가락 끝을 표시하고 재 보세요. US 사이즈는 참고용이에요.</p>
+<div class="size-scroll"><table class="size-table"><thead><tr><th scope="col">mm</th><th scope="col">US 여성</th><th scope="col">US 남성</th></tr></thead><tbody><tr><th scope="row">220</th><td>5</td><td>4</td></tr><tr><th scope="row">225</th><td>5.5</td><td>4.5</td></tr><tr><th scope="row">230</th><td>6</td><td>5</td></tr><tr><th scope="row">235</th><td>6.5</td><td>5.5</td></tr><tr><th scope="row">240</th><td>7</td><td>6</td></tr><tr><th scope="row">245</th><td>7.5</td><td>6.5</td></tr><tr><th scope="row">250</th><td>8</td><td>7</td></tr><tr><th scope="row">255</th><td>8.5</td><td>7.5</td></tr><tr><th scope="row">260</th><td>9</td><td>8</td></tr><tr><th scope="row">265</th><td>9.5</td><td>8.5</td></tr><tr><th scope="row">270</th><td>10</td><td>9</td></tr><tr><th scope="row">275</th><td>10.5</td><td>9.5</td></tr><tr><th scope="row">280</th><td>11</td><td>10</td></tr><tr><th scope="row">285</th><td>11.5</td><td>10.5</td></tr><tr><th scope="row">290</th><td>12</td><td>11</td></tr><tr><th scope="row">295</th><td>12.5</td><td>11.5</td></tr><tr><th scope="row">300</th><td>13</td><td>12</td></tr><tr><th scope="row">305</th><td>13.5</td><td>12.5</td></tr><tr><th scope="row">310</th><td>14</td><td>13</td></tr></tbody></table></div></dialog><script src="/site.js" defer></script></body></html>

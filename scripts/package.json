@@ -1,0 +1,23 @@
+{
+  "name": "scripts",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "@solana/pay": "^1.2.0",
+    "@solana/spl-memo": "^0.3.1",
+    "@solana/spl-token": "^0.4.15",
+    "@solana/web3.js": "^1.99.0",
+    "bignumber.js": "^11.1.5",
+    "bs58": "^6.0.0",
+    "esbuild": "^0.28.2",
+    "qrcode": "^1.5.4"
+  }
+}

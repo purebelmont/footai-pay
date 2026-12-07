@@ -1,0 +1,107 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FOOT AI Pay — custom insoles, paid in USDC on Solana</title>
+<meta name="description" content="Order 3D-printed custom insoles from anywhere and pay in USDC on Solana. No card fees, no FX, settled in a second.">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<style>@font-face{font-family:"Archivo";font-style:normal;font-weight:400 900;font-stretch:62% 125%;font-display:swap;src:url(/fonts/archivo-latin.woff2) format("woff2")}
+:root{--plaster:#E8EDF1;--paper:#fff;--ink:#13233A;--graphite:#52606F;--cobalt:#2456E8;--heat:#FF9F1C;--line:#C9D3DC;--sol1:#9945FF;--sol2:#14F195}
+*{box-sizing:border-box}body{margin:0;background:var(--plaster);color:var(--ink);font-family:"Archivo",system-ui,sans-serif;font-size:17px;line-height:1.5;-webkit-font-smoothing:antialiased}
+a{color:inherit}.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+header{border-bottom:1px solid var(--line);background:rgba(232,237,241,.92)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
+.logo{font-weight:900;font-variation-settings:"wdth" 125;font-size:1.25rem;text-decoration:none;display:flex;gap:10px;align-items:center}
+.logo img{width:26px;height:26px}.tag{font-size:.78rem;font-weight:700;padding:4px 10px;border-radius:999px;background:linear-gradient(90deg,var(--sol1),var(--sol2));color:#fff}
+.devnet{font-size:.8rem;color:var(--graphite)}
+.hero{padding:44px 0 18px}.hero h1{font-weight:850;font-variation-settings:"wdth" 125;letter-spacing:-.02em;line-height:1.03;font-size:clamp(2.2rem,5vw,3.6rem);margin:0 0 14px;max-width:18ch}
+.hero p{font-size:1.15rem;color:var(--graphite);max-width:58ch;margin:0}
+.grid{display:grid;grid-template-columns:1.15fr .85fr;gap:22px;padding:22px 0 40px}
+@media(max-width:860px){.grid{grid-template-columns:1fr}}
+.card{background:var(--paper);border-radius:24px;padding:26px;box-shadow:0 1px 2px rgba(19,35,58,.06)}
+.card h2{margin:0 0 14px;font-size:1.2rem}
+.prods{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:16px}
+.prod{border:2px solid var(--line);border-radius:18px;padding:16px;cursor:pointer;background:#fff;text-align:left;font:inherit;color:inherit}
+.prod.on{border-color:var(--cobalt);background:#F3F6FF}.prod b{display:block;font-size:1.05rem}.prod span{color:var(--graphite);font-size:.9rem}.prod .pr{font-size:1.5rem;font-weight:800;margin-top:6px;color:var(--ink)}
+.row{display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid #EEF2F5}
+.qty{display:flex;align-items:center;gap:12px}.qty button{width:34px;height:34px;border-radius:50%;border:1px solid var(--line);background:#fff;font-size:1.1rem;cursor:pointer}
+.total{font-size:1.6rem;font-weight:850}
+.btn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;border:0;cursor:pointer;font:inherit;font-weight:750;font-size:1.05rem;padding:16px 22px;border-radius:999px;margin-top:16px}
+.btn-sol{background:linear-gradient(90deg,#7B2FF7,#1FC98E);color:#fff}.btn-sol:hover{filter:brightness(1.05)}
+.btn-ghost{background:#fff;border:1.5px solid var(--line);color:var(--ink)}
+.btn[disabled]{opacity:.6;cursor:default}
+table{width:100%;border-collapse:collapse;font-size:.95rem}th,td{text-align:left;padding:9px 6px;border-bottom:1px solid #EEF2F5}th{color:var(--graphite);font-weight:600}
+td.win{color:#0B8F57;font-weight:750}
+.pay{display:grid;grid-template-columns:auto 1fr;gap:22px;align-items:center}
+@media(max-width:600px){.pay{grid-template-columns:1fr}}
+canvas#qr{border-radius:14px;border:1px solid var(--line)}
+.mono{font-family:ui-monospace,Menlo,monospace;font-size:.78rem;word-break:break-all;color:var(--graphite);background:#F5F7F9;border-radius:10px;padding:10px;margin:10px 0 0}
+#status{margin-top:14px;font-weight:600;color:var(--cobalt)}
+.receipt dl{display:grid;grid-template-columns:auto 1fr;gap:8px 18px;margin:14px 0 0}.receipt dt{color:var(--graphite)}.receipt dd{margin:0;font-weight:650}
+#r-status.ok{color:#0B8F57;font-size:1.35rem;font-weight:850}#r-status.bad{color:#C62828;font-size:1.35rem;font-weight:850}
+#ledger{list-style:none;padding:0;margin:0}#ledger li{display:grid;grid-template-columns:1fr auto;gap:2px 10px;padding:10px 0;border-bottom:1px solid #EEF2F5;font-size:.9rem}
+#ledger li b{color:#0B8F57}#ledger li a{grid-column:1/-1;color:var(--graphite);font-size:.8rem}#ledger .empty{color:var(--graphite)}
+.how{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;padding:6px 0 50px}@media(max-width:860px){.how{grid-template-columns:1fr 1fr}}
+.how div{background:#fff;border-radius:18px;padding:18px}.how b{display:block;margin-bottom:6px}.how span{color:var(--graphite);font-size:.92rem}
+footer{color:var(--graphite);font-size:.85rem;padding:24px 0 40px}
+</style></head><body>
+<header><div class="wrap"><a class="logo" href="/en/"><img src="/favicon.svg" alt="">FOOT AI <span class="tag">Pay · Solana</span></a><span class="devnet">Live demo on Solana devnet · test USDC</span></div></header>
+<main class="wrap">
+<section class="hero"><h1>Custom insoles from your phone. Paid in USDC, from anywhere.</h1>
+<p>Scan your feet with your phone, we 3D-print a footbed for your arch, and you pay in USDC on Solana — no card fees, no currency conversion, confirmed in a couple of seconds.</p></section>
+
+<div class="grid">
+<section class="card">
+  <div data-step="cart">
+    <h2>1 · Your order</h2>
+    <div class="prods">
+      <button class="prod" data-product="ready"><b>Ready footbed</b><span>Arch-matched · every size 220–310 mm</span><div class="pr">$100</div></button>
+      <button class="prod" data-product="custom"><b>Custom footbed</b><span>Printed from your phone foot scan</span><div class="pr">$250</div></button>
+    </div>
+    <div class="row"><div><b id="item-name"></b><div class="devnet" id="item-note"></div></div><div class="qty"><button id="minus" aria-label="less">−</button><b id="qty">1</b><button id="plus" aria-label="more">+</button></div></div>
+    <div class="row"><span>Total</span><span class="total" id="subtotal"></span></div>
+    <button class="btn btn-sol" id="checkout">Pay <span id="pay-amount"></span> with Solana</button>
+  </div>
+
+  <div data-step="pay" hidden>
+    <h2>2 · Pay with USDC</h2>
+    <div class="pay">
+      <canvas id="qr" width="220" height="220"></canvas>
+      <div><b>Order <span id="order-id"></span></b>
+        <p class="devnet" style="margin:6px 0 0">Scan with any Solana Pay wallet (Phantom, Solflare). This QR is a standard Solana Pay transfer request with a unique on-chain reference.</p>
+        <button class="btn btn-sol" id="demo-pay">Pay with demo wallet</button>
+        <button class="btn btn-ghost" id="copy">Copy payment link</button>
+      </div>
+    </div>
+    <div class="mono" id="sp-url"></div>
+    <div id="status"></div>
+  </div>
+
+  <div data-step="done" class="receipt" hidden>
+    <h2>3 · Receipt</h2>
+    <div id="r-status"></div>
+    <dl><dt>Order</dt><dd id="r-order"></dd><dt>Item</dt><dd id="r-item"></dd><dt>Received</dt><dd id="r-amount"></dd>
+    <dt>Speed</dt><dd id="r-time"></dd><dt>Cost</dt><dd id="r-fee"></dd><dt>Proof</dt><dd><a id="r-sig" target="_blank" rel="noopener"></a> (Solana Explorer)</dd></dl>
+    <p class="devnet">The order ID is written on-chain as a memo, so the receipt can be checked by anyone — the customer, customs, or our print lab.</p>
+    <button class="btn btn-ghost" id="again">New order</button>
+  </div>
+</section>
+
+<aside>
+<section class="card"><h2>Card vs. USDC on Solana</h2>
+<table><tr><th></th><th>Card (cross-border)</th><th>FOOT AI Pay</th></tr>
+<tr><td>Fees</td><td id="card-fee"></td><td class="win" id="sol-fee"></td></tr>
+<tr><td>Settlement</td><td id="card-settle"></td><td class="win" id="sol-settle"></td></tr>
+<tr><td>Chargeback risk</td><td>Yes</td><td class="win">No</td></tr>
+<tr><td>Receipt</td><td>Private PDF</td><td class="win">On-chain, verifiable</td></tr></table></section>
+<section class="card" style="margin-top:22px"><h2>Merchant ledger <a class="devnet" id="merchant-addr" target="_blank" rel="noopener"></a></h2><ul id="ledger"><li class="empty">Loading…</li></ul></section>
+</aside>
+</div>
+
+<section class="how">
+<div><b>1. Scan</b><span>Two phone photos of each foot. AI measures arch height and heel width.</span></div>
+<div><b>2. Design</b><span>The footbed is generated for your foot and shoe size.</span></div>
+<div><b>3. Pay</b><span>USDC on Solana via Solana Pay. Seconds, near-zero fee, no FX.</span></div>
+<div><b>4. Print & ship</b><span>Printed in Ulsan, Korea and shipped worldwide. Order ID on-chain.</span></div>
+</section>
+</main>
+<footer class="wrap">FOOT AI · Ulsan, Korea · Demo for Busan Blockchain Hackathon 2026 (Solana Venture). Devnet only — no real funds. <a href="/en/">Main site</a></footer>
+<script src="/pay/pay.bundle.js"></script>
+</body></html>

@@ -1,0 +1,2 @@
+// Public demo config (Solana devnet). demoBuyer is a throwaway devnet wallet holding test USDC only.
+export default {"rpc":"https://api.devnet.solana.com","mint":"GTYYrp3GifkpzgBvLvoRPh3vmNuEWpaDg27Gk4NU8tUH","merchant":"DaXL64t2xMjjvQcyAqoydPPnSFLnosbwuhQaTfoM7DLs","demoBuyer":[132,77,196,225,205,31,94,179,110,9,80,181,224,71,233,81,198,20,174,102,25,110,134,40,28,26,135,58,148,180,207,42,172,113,220,30,132,60,47,128,187,83,157,216,24,62,54,100,214,113,21,70,14,28,158,8,60,72,68,34,167,246,230,239]};

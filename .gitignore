@@ -1,0 +1,5 @@
+node_modules
+.vercel
+.env*
+scripts/devnet.json
+scripts/node_modules
